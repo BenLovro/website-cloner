@@ -1,6 +1,6 @@
-# GrokBot for Real Estate Community: Architecture & Build Spec
+# Client Pro AI Community: Architecture & Build Spec
 
-**Owner:** Ben Lovro · **Version:** 1.0 (Dec 18, 2026) · **Member domain:** training.clientpro.ai
+**Community name:** Client Pro AI · **Owner:** Ben Lovro · **Version:** 1.0 (Dec 18, 2026) · **Member domain:** training.clientpro.ai
 **Built by:** Claude Code, phase by phase, from this file.
 **Status:** Complete build spec. Structure, UI, data model, access rules and phases are final.
 Content is placeholder text by design (§6) until Ben records the real material.
@@ -12,7 +12,7 @@ this folder as `schema.sql`, `seed.sql`, `rls-test.sql`).
 
 > **Originality rule.** This product mirrors the *structure and feature set* of a
 > Circle-based reference community. Every name, label, lesson title and description here is
-> written for GrokBot for Real Estate, ClientPro AI and REI BOSS. Never paste text, lesson
+> written for Client Pro AI, Grok Bot and REI BOSS. Never paste text, lesson
 > wording, video titles, thumbnails, videos, downloads or brand names from the reference
 > community into this product. All videos and resources must be our own or properly licensed.
 > No third-party community-platform branding appears anywhere in the UI.
@@ -67,7 +67,7 @@ this folder as `schema.sql`, `seed.sql`, `rls-test.sql`).
 
 ### 1.1 What we are building
 
-GrokBot for Real Estate is a freestanding, members-only web app that combines:
+**Client Pro AI** is the community: a freestanding, members-only web app that combines:
 
 - **Community:** feeds, discussions, chat rooms, introductions, show and tell, support.
 - **Classroom:** onboarding checklist, AI Starter Kit, Client Pro Modules (certification track
@@ -85,7 +85,7 @@ payments. This app owns the member experience and replaces the need for Circle.
 
 - Real estate investors (wholesalers, flippers, landlords) learning to run Grok Bot desks.
 - Real estate agents and teams using Grok Bot and ClientPro AI for lead follow-up and client care.
-- Ben and the ClientPro / GrokBot for Real Estate team (hosts, coaches, moderators, support).
+- Ben and the Client Pro AI team (hosts, coaches, moderators, support).
 
 ### 1.3 Roles and tiers
 
@@ -136,7 +136,7 @@ Two separate axes: **role** (what you can do) and **tier** (what you paid for, s
 
 ### 2.1 Global chrome
 
-- **Top bar:** logo "GrokBot for Real Estate" · Home · Classroom · Events · Leaderboard ·
+- **Top bar:** logo "Client Pro AI" · Home · Classroom · Events · Leaderboard ·
   Members · Support. Right side: search (⌘K), notifications bell, direct messages,
   bookmarks, avatar menu (View profile, Edit profile, Notification settings, Dark mode,
   Keyboard shortcuts, Sign out).
@@ -363,7 +363,7 @@ DropdownMenu, Dialog, Sheet, Tabs, Tooltip, Avatar, Badge, Skeleton, Command, Po
 **AppShell** (`shell/AppShell.tsx`): TopNav + Sidebar + main + ScoutWidget. Server component
 that loads the session, profile, tier keys, sidebar tree and unread counts (`sidebar_unread()`).
 
-**TopNav:** logo (mark + "GrokBot for Real Estate", 19/700) left; nav links centred, 15/500,
+**TopNav:** logo (mark + "Client Pro AI", 19/700) left; nav links centred, 15/500,
 8×14 padding, 8px radius; the active link is a filled `--brand` pill, the others get
 `--chrome-hover` on hover. Right: Search (opens ⌘K palette), Bell (badge with unread count,
 opens `NotificationPanel` popover), Messages (opens DM drawer), Bookmarks, Avatar (menu).
@@ -632,7 +632,7 @@ and `has_access()` (else redirect to `/no-access`); `(admin)` routes require `ad
 **Home feed** (matches `ui-mockup/feed-and-course.png`, left):
 
 ```
-TOP BAR  [■ GrokBot for Real Estate]   (Home) Classroom Events Leaderboard Members Support   ⌕ 🔔 💬 🔖 (JR)
+TOP BAR  [■ Client Pro AI]   (Home) Classroom Events Leaderboard Members Support   ⌕ 🔔 💬 🔖 (JR)
 SIDEBAR                         │ ┌──────────────── cover image (optional) ────────────────┐
 [≡ Feed]  ← active              │ │                                                        │
 WELCOME                         │ ├────────────────────────────────────────────────────────┤
@@ -1095,7 +1095,7 @@ data, and a short phase report (what's done, what's placeholder, any **[Ben deci
 
 ### Phase 0: Setup (half a day)
 
-New private repo (for example `BenLovro/grokbot-re-community`); Next.js + TS + Tailwind v4 +
+New private repo (for example `BenLovro/client-pro-ai-community`); Next.js + TS + Tailwind v4 +
 shadcn; Supabase CLI linked to a **new** project; migrations from Appendix A, seed from
 Appendix B; generated types; env vars; Vercel project; CI running lint, typecheck, unit, RLS
 and e2e. Acceptance: empty app deploys; `supabase db reset` loads schema + seed; RLS test passes in CI.
@@ -1177,7 +1177,7 @@ Acceptance:
 ## 12. Repo structure
 
 ```
-grokbot-re-community/
+client-pro-ai-community/
 ├─ CLAUDE.md                     # §13
 ├─ README.md
 ├─ docs/
@@ -1216,10 +1216,10 @@ grokbot-re-community/
 Paste this into the repo's `CLAUDE.md`:
 
 ```markdown
-# GrokBot for Real Estate Community
+# Client Pro AI Community
 
-Freestanding members-only community + classroom + events app for ClientPro AI / GrokBot for
-Real Estate. Production: training.clientpro.ai. Payments and funnels stay in GoHighLevel.
+Client Pro AI: freestanding members-only community + classroom + events app (Grok Bot
+training for real estate). Production: training.clientpro.ai. Payments and funnels stay in GoHighLevel.
 
 ## Source of truth
 - docs/spec.md (the architecture file). Follow its spaces (§2.2), UI (§3), routes (§5),
@@ -1245,7 +1245,7 @@ Real Estate. Production: training.clientpro.ai. Payments and funnels stay in GoH
   error states. Mobile at 390px must work.
 - SSR: no window/document/localStorage during render; relative times use
   suppressHydrationWarning.
-- Seed content is placeholder text written for GrokBot for Real Estate. Never copy text,
+- Seed content is placeholder text written for Client Pro AI. Never copy text,
   videos or files from any third-party community.
 - Operating-framework language uses REI BOSS terms (Opening, Quarterly Goals, Scoreboard,
   Weekly Momentum Meeting).
@@ -1272,7 +1272,7 @@ Real Estate. Production: training.clientpro.ai. Payments and funnels stay in GoH
 | 1 | Tier names and which GHL products/tags map to `member`, `agents`, `free`, `vip` | Names as in §1.3; map filled in admin |
 | 2 | Upgrade URLs and perk lists for each tier's upgrade card | `[UPGRADE URL]`, perks from §1.3 |
 | 3 | Live call schedule: days, times, hosts, series names | No series created |
-| 4 | Branding: logo, brand colour, chrome colour; display name everywhere | Mockup colours (#1F8BE0 / #191B3A), text logo |
+| 4 | Branding: logo, brand colour, chrome colour | Name "Client Pro AI"; mockup colours (#1F8BE0 / #191B3A); text logo |
 | 5 | **Naming clash:** the assistant and level 2 are both "Scout" | Keep the assistant "Scout"; rename level 2 (for example "Prospect") |
 | 6 | Video host for our recordings (unlisted YouTube, Vimeo, Mux) | Accept all three as embeds |
 | 7 | Email sender (Resend or GHL email) and sending domain | Resend on clientpro.ai |
@@ -1288,7 +1288,7 @@ Copy to `supabase/migrations/0001_core.sql`. Identical to `schema.sql` in this f
 
 ```sql
 -- =============================================================================
--- GrokBot for Real Estate Community: Supabase schema (Postgres 15+)
+-- Client Pro AI Community: Supabase schema (Postgres 15+)
 -- Implements ARCHITECTURE.md §7 (data model) and §7.10 (RLS principles).
 -- Apply as supabase/migrations/0001_core.sql. RLS is on for every table.
 -- Load-tested against Postgres 16 with rls-test.sql.
@@ -1445,7 +1445,7 @@ create table ghl_product_map (
 
 create table site_settings (            -- single row: branding, links, limits, flags
   id         int primary key default 1 check (id = 1),
-  site_name  text not null default 'GrokBot for Real Estate',
+  site_name  text not null default 'Client Pro AI',
   logo_url   text,
   brand_color text not null default '#1F8BE0',
   chrome_color text not null default '#191B3A',

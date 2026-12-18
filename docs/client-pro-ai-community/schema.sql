@@ -1,5 +1,5 @@
 -- =============================================================================
--- GrokBot for Real Estate Community: Supabase schema (Postgres 15+)
+-- Client Pro AI Community: Supabase schema (Postgres 15+)
 -- Implements ARCHITECTURE.md §7 (data model) and §7.10 (RLS principles).
 -- Apply as supabase/migrations/0001_core.sql. RLS is on for every table.
 -- Load-tested against Postgres 16 with rls-test.sql.
@@ -156,7 +156,7 @@ create table ghl_product_map (
 
 create table site_settings (            -- single row: branding, links, limits, flags
   id         int primary key default 1 check (id = 1),
-  site_name  text not null default 'GrokBot for Real Estate',
+  site_name  text not null default 'Client Pro AI',
   logo_url   text,
   brand_color text not null default '#1F8BE0',
   chrome_color text not null default '#191B3A',

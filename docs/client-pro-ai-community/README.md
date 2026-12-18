@@ -1,4 +1,4 @@
-# GrokBot for Real Estate Community: build package
+# Client Pro AI Community: build package
 
 | File | What it is |
 |---|---|
