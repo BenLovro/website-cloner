@@ -70,7 +70,7 @@ select pg_temp.expect('lapsed posts', (select count(*) from posts), 0);
 
 -- ---------- free --------------------------------------------------------------
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000f1');
-select pg_temp.expect('free sees listed spaces (not hidden/secret)', (select count(*) from spaces), 29);
+select pg_temp.expect('free sees listed spaces (not hidden/secret)', (select count(*) from spaces), 30);
 select pg_temp.expect('free reads only members-visibility posts', (select count(*) from posts), 1);
 select pg_temp.expect('free sees starter kit preview lesson only', (select count(*) from lessons), 1);
 select pg_temp.expect('free cannot post in discussions', pg_temp.denied($$insert into posts (space_id, author_id, title)

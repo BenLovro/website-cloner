@@ -67,11 +67,15 @@ this folder as `schema.sql`, `seed.sql`, `rls-test.sql`).
 
 ### 1.1 What we are building
 
-**Client Pro AI** is the community: a freestanding, members-only web app that combines:
+**Client Pro AI** is the community: a freestanding, members-only web app. Inside it sits
+**Grok Bot for Real Estate**, a paid training program with its own course, chat room, calls,
+replays, guides and templates (the GROK BOT FOR REAL ESTATE space group, §2.2). The community combines:
 
 - **Community:** feeds, discussions, chat rooms, introductions, show and tell, support.
 - **Classroom:** onboarding checklist, AI Starter Kit, Client Pro Modules (certification track
   with quizzes), a Quick Wins gallery, and an archive.
+- **Grok Bot for Real Estate training (paid program):** the program's training course plus its
+  announcements, chat rooms, weekly call calendar, replays, guides, templates and product updates.
 - **Events:** month calendar, recurring live-call schedule with RSVP and join links, and a
   replay library with video, transcript, summary and shared links.
 - **Resource libraries:** templates, guides, prompts and a tool directory.
@@ -102,12 +106,14 @@ Two separate axes: **role** (what you can do) and **tier** (what you paid for, s
 |---|---|---|
 | `free` (optional) | Free lead magnet / free training sign-up in GHL | Start Here, Introduce Yourself, Quick Start Guide, Need Help?, AI Starter Kit preview lessons, and every other space **listed with a lock** and an upgrade card. |
 | `member` | Core paid membership in GHL | All standard spaces, all classroom content, call schedule, replays, libraries. |
-| `agents` | Agents program purchase or tag in GHL | Everything in `member` plus the AGENTS PROGRAM group. (`tiers.implies = {member}`) |
+| `agents` (displayed as **Grok Bot for Real Estate**) | Grok Bot for Real Estate training purchase or tag in GHL | Everything in `member` plus the GROK BOT FOR REAL ESTATE group: the training course and all program spaces. (`tiers.implies = {member}`) |
 | `vip` (future) | Upsell tier | Everything plus VIP-only spaces. The flag exists now; hide it in the UI until used. (`implies = {member, agents}`) |
 
 - Tiers are stored per user as entitlements (`user_entitlements`), so one person can hold
   several. A higher tier **implies** the ones below it through `tiers.implies`.
-- Author badges: Team (moderator/admin), Member, Agents, VIP, Founding Member (optional member tag).
+- Author badges: Team (moderator/admin), Member, Grok Bot, VIP, Founding Member (optional member tag).
+- The tier key stays `agents` internally (schema, seed, tests); every label members see says
+  "Grok Bot for Real Estate" (`tiers.name`) or "Grok Bot" (`tiers.badge_label`).
 - Tier names and prices are **[Ben decides]**. Nothing here sets pricing.
 - A person whose last entitlement is revoked keeps their account and profile, but all
   member content locks and they land on `/no-access`.
@@ -174,15 +180,16 @@ This table is seeded exactly by Appendix B. "Visibility" is the stored value.
 | RESOURCES | 💡 Prompts | `prompts` | post / `list` | Pinned prompt series; numbered prompt posts; members share prompts | `tier` {member} |
 | RESOURCES | 🧰 Tool Directory | `tool-directory` | post / `cards` | Pinned "Read this first" plus category cards | `tier` {member} |
 | RESOURCES | 🚀 Quick Start Guide | `quick-start-guide` | course | Short 5-step jumpstart | `members` |
-| AGENTS PROGRAM | 📣 Agents Announcements | `agents-announcements` | post / `feed` | Admin-only | `tier` {agents} |
-| AGENTS PROGRAM | 🤖 Grok Bot for Real Estate Agents Chatroom | `agents-chatroom` | chat (join-gated) | Threads, reactions, attachments, mentions, pinned link chips, online/offline panel | `tier` {agents} |
-| AGENTS PROGRAM | 🗓️ Agents Calendar | `agents-calendar` | events | Weekly agents call; RSVP | `tier` {agents} |
-| AGENTS PROGRAM | 🎥 Agents Replays | `agents-replays` | post / `list` | Numbered weekly call replays plus bonus sessions | `tier` {agents} |
-| AGENTS PROGRAM | 📚 Agents Guides | `agents-guides` | post / `list` | Pinned guides; member-shared docs | `tier` {agents} |
-| AGENTS PROGRAM | 🧩 Agents Templates | `agents-templates` | post / `cards` | One post per template pack | `tier` {agents} |
-| AGENTS PROGRAM | 🛠️ Templates Staging | `agents-templates-staging` | post / `list` | Draft area for the team | `secret` |
-| AGENTS PROGRAM | 📣 Grok Bot Updates | `grok-bot-updates` | post / `feed` | Weekly product roundup (Scout can draft; an admin publishes) | `tier` {agents} |
-| AGENTS PROGRAM | 💬 Share Templates & Tips | `agents-share` | chat | Members swap templates and tips | `tier` {agents} |
+| GROK BOT FOR REAL ESTATE | 📘 Grok Bot for Real Estate Training | `grok-bot-training` | course | The program's core training: modules and video lessons; outline in §6.8 | `tier` {agents} |
+| GROK BOT FOR REAL ESTATE | 📣 Agents Announcements | `agents-announcements` | post / `feed` | Admin-only | `tier` {agents} |
+| GROK BOT FOR REAL ESTATE | 🤖 Grok Bot for Real Estate Agents Chatroom | `agents-chatroom` | chat (join-gated) | Threads, reactions, attachments, mentions, pinned link chips, online/offline panel | `tier` {agents} |
+| GROK BOT FOR REAL ESTATE | 🗓️ Agents Calendar | `agents-calendar` | events | Weekly agents call; RSVP | `tier` {agents} |
+| GROK BOT FOR REAL ESTATE | 🎥 Agents Replays | `agents-replays` | post / `list` | Numbered weekly call replays plus bonus sessions | `tier` {agents} |
+| GROK BOT FOR REAL ESTATE | 📚 Agents Guides | `agents-guides` | post / `list` | Pinned guides; member-shared docs | `tier` {agents} |
+| GROK BOT FOR REAL ESTATE | 🧩 Agents Templates | `agents-templates` | post / `cards` | One post per template pack | `tier` {agents} |
+| GROK BOT FOR REAL ESTATE | 🛠️ Templates Staging | `agents-templates-staging` | post / `list` | Draft area for the team | `secret` |
+| GROK BOT FOR REAL ESTATE | 📣 Grok Bot Updates | `grok-bot-updates` | post / `feed` | Weekly product roundup (Scout can draft; an admin publishes) | `tier` {agents} |
+| GROK BOT FOR REAL ESTATE | 💬 Share Templates & Tips | `agents-share` | chat | Members swap templates and tips | `tier` {agents} |
 | SUPPORT | 🐛 Report Issues & Bugs | `report-issues` | post / `list` | Light ticketing with status tag | `tier` {member} |
 | SUPPORT | 🛟 Need Help? | `need-help` | post / `single` | Hub post: account help, team support, guidelines | `members` |
 
@@ -199,7 +206,7 @@ stays visually consistent; admins can switch a space to its emoji in settings.
 |---|---|---|
 | Welcome, Classroom, Events, Community | Include | Core onboarding, training and community spine. |
 | Summit / live event spaces | Include as Live Events + Event Replays | Same event and card engines; content later. |
-| Agents program group | Include as AGENTS PROGRAM | Ben asked for the agents chat room; its program spaces come with it. |
+| Agents program group | Include as GROK BOT FOR REAL ESTATE (the paid training program), with its training course added at the top | Grok Bot for Real Estate is the training inside Client Pro AI; the chat room and program spaces come with it. |
 | Templates, Guides, Prompts, Tool Directory, Quick Start Guide | Include | Same post-space engine. |
 | Show & Tell, Report Issues, Support hub | Include | Asked for / needed. |
 | Leaderboard, directory, profiles, notifications, DMs, bookmarks, search, AI assistant | Include | Core member layer. |
@@ -279,7 +286,7 @@ Branding colours come from `site_settings` at runtime (admin → Branding) and o
   --success: #0B8A5A;  --success-soft: #E6F6EE;  --success-ink: #0B6B47;
   --warning-soft: #FFF6DD;  --warning-ink: #8A6300;
   --danger: #D93838;   --danger-soft: #FDECEC;
-  --tier-badge: #F5C451;  --tier-badge-ink: #2A2000;   /* tier pill (Agents, VIP) */
+  --tier-badge: #F5C451;  --tier-badge-ink: #2A2000;   /* tier pill (Grok Bot, VIP) */
   --admin-badge: #111111; --admin-badge-ink: #FFFFFF;  /* "Team" author badge */
 
   --radius-card: 16px;  --radius-control: 8px;  --radius-chip: 6px;
@@ -577,7 +584,7 @@ join gate; unread indicator and last-read marker (`chat_reads`); soft delete and
 - **Join link visibility:** `all`, or `rsvp_only` (only RSVP'd members, from 15 minutes before
   start). The `join_url` column is not selectable by members; the app calls `event_join_url()`.
 - Replay linking: admin attaches a replay post; past occurrences show "Watch replay".
-- `/events`: month grid, prev/next/today, tag filters (All, Live Calls, Agents Program,
+- `/events`: month grid, prev/next/today, tag filters (All, Live Calls, Grok Bot for Real Estate,
   Workshops), calendar/list toggle. Optional Accept/Decline labels for program calls.
 
 ### 4.5 Card-gallery hubs
@@ -643,9 +650,9 @@ CLASSROOM                       │ └─────────────�
   ◎ AI Starter Kit         6    │ ┌ (JR) Start a post         [+] ┐ │ [22|Dec] Training    │
   ◎ Client Pro Modules     🔒   │ └───────────────────────────────┘ ├──────────────────────┤
   …                             │ ┌ PostCard ─────────────────────┐ │ Trending posts       │
-AGENTS PROGRAM                  │ │ Title                 🔖  ⋯   │ ├──────────────────────┤
-  ◎ Agents Chatroom        🔒   │ │ (AV) Name [Team][Agents] 1h   │ │ [Agents] Unlock the  │
-LINKS                           │ │ Posted in Announcements       │ │ Agents Program  [→]  │
+GROK BOT FOR REAL ESTATE        │ │ Title                 🔖  ⋯   │ ├──────────────────────┤
+  ◎ Agents Chatroom        🔒   │ │ (AV) Name [Team][Grok Bot] 1h │ │ [Grok Bot] Unlock the│
+LINKS                           │ │ Posted in Announcements       │ │ Grok Bot program [→] │
   ↗ ClientPro AI                │ │ Body… See more                │ └──────────────────────┘
   ↗ REI BOSS                    │ │            12 likes · 4 comm. │
                                 │ │ 👍 Like   💬 Comment          │          ( ✦ Ask Scout )
@@ -689,7 +696,7 @@ button, footnote).
 ┌ 🤖 Agents Chatroom · 128 members (av)(av)(av)  [Setup guide][Templates]  [Details] ┐
 ├────────────────────────────────────────────────────────────────┬───────────────────┤
 │ ──── Today ────                                                 │ Thread            │
-│ (AV) Name [Agents] 10:42  message text                          │ original message  │
+│ (AV) Name [Grok Bot] 10:42  message text                        │ original message  │
 │      👍 3  🔥 1      2 replies →                                │ reply…            │
 │ (AV) Name 10:45  message with attachment [file.pdf]             │ reply…            │
 ├────────────────────────────────────────────────────────────────┤ [reply composer]  │
@@ -843,12 +850,27 @@ a 5-question quiz. `is_certification = true`.
 
 ### 6.7 Replay categories and live calls
 
-- Call Replays tags: Welcome Call, Weekly Training, Office Hours, GHL Workshop, Agents
-  Program, Member Spotlight, Bonus. Event Replays: by month and event. Agents Replays:
+- Call Replays tags: Welcome Call, Weekly Training, Office Hours, GHL Workshop, Grok Bot
+  for Real Estate, Member Spotlight, Bonus. Event Replays: by month and event. Agents Replays:
   Week 1…N, Bonus, Daily Training.
 - Placeholder series (no days/times until Ben confirms): weekly welcome call; weekly training
   call (rotating: growth, member spotlight, office hours); weekly workshop (GoHighLevel /
-  ClientPro AI build session); weekly Agents Program call (`agents`); office hours / Q&A.
+  ClientPro AI build session); weekly Grok Bot for Real Estate call (`agents` tier); office hours / Q&A.
+
+### 6.8 Grok Bot for Real Estate Training (course, `grok-bot-training`)
+
+The paid program's core training. Outline is **[Ben decides]**; seed this placeholder so the
+course page, locks and progress work end to end:
+
+- **Welcome to Grok Bot for Real Estate:** Start here: welcome from Ben (`free_preview`) · How the
+  program works: training, weekly calls, chat room, templates · Joining the chat room and
+  your first weekly call
+- **Module 1: [Module title]:** Welcome to Module 1 · [Lesson title] · [Lesson title] · Module 1 Quiz
+- **Module 2: [Module title]:** Welcome to Module 2 · [Lesson title] · [Lesson title] · Module 2 Quiz
+- **Module 3: [Module title]:** Welcome to Module 3 · [Lesson title] · [Lesson title] · Module 3 Quiz
+
+Members without the tier see the outline with locks and the upgrade card ("This training is
+part of Grok Bot for Real Estate"); the welcome lesson plays as a free preview.
 
 ---
 
@@ -1113,7 +1135,8 @@ events, replays, members); GHL webhook grant/revoke; seed content from §6.
 
 Acceptance:
 1. A seeded member signs in by magic link and sees the sidebar exactly as §2.2 (hidden excluded).
-2. A member without `agents` sees the AGENTS PROGRAM spaces locked and cannot read their
+2. A member without the Grok Bot for Real Estate tier (`agents`) sees the GROK BOT FOR REAL ESTATE
+   spaces, including its training course, locked and cannot read their
    content through the UI or the API.
 3. Members post in member-posting spaces, comment, reply, like and bookmark; they cannot post
    in admin-only spaces.
@@ -1279,6 +1302,7 @@ training for real estate). Production: training.clientpro.ai. Payments and funne
 | 8 | LLM provider for Scout | Claude API, current model |
 | 9 | Next.js direct in Claude Code (this spec) or Lovable scaffold first | Next.js direct |
 | 10 | Affiliate program later (decides the v3 Affiliate group) | Not built |
+| 11 | Grok Bot for Real Estate training outline (§6.8) and whether core `member` access includes it or it is only sold separately | Sold separately (own tier); placeholder outline |
 
 ---
 
@@ -2647,7 +2671,7 @@ insert into site_settings (id) values (1) on conflict do nothing;
 insert into tiers (key, name, rank, implies, badge_label) values
   ('free',   'Free',          0, '{}',               null),
   ('member', 'Member',        1, '{}',               'Member'),
-  ('agents', 'Agents Program',2, '{member}',         'Agents'),
+  ('agents', 'Grok Bot for Real Estate', 2, '{member}', 'Grok Bot'),
   ('vip',    'VIP',           3, '{member,agents}',  'VIP')
 on conflict (key) do update set name = excluded.name, rank = excluded.rank, implies = excluded.implies, badge_label = excluded.badge_label;
 
@@ -2671,7 +2695,7 @@ on conflict (action_key) do update set points = excluded.points, daily_cap = exc
 insert into space_groups (name, slug, position, visibility) values
   ('WELCOME','welcome',1,'members'), ('CLASSROOM','classroom',2,'members'),
   ('COMMUNITY','community',3,'members'), ('EVENTS','events',4,'members'),
-  ('RESOURCES','resources',5,'members'), ('AGENTS PROGRAM','agents-program',6,'members'),
+  ('RESOURCES','resources',5,'members'), ('GROK BOT FOR REAL ESTATE','grok-bot-for-real-estate',6,'members'),
   ('SUPPORT','support',7,'members')
 on conflict (slug) do nothing;
 
@@ -2701,15 +2725,16 @@ from (values
   ('resources','Prompts','prompts','💡','post','list','tier','{member}','everyone',true,true,false,false,3),
   ('resources','Tool Directory','tool-directory','🧰','post','cards','tier','{member}','admins_only',true,true,false,false,4),
   ('resources','Quick Start Guide','quick-start-guide','🚀','course',null,'members','{}','admins_only',true,true,false,false,5),
-  ('agents-program','Agents Announcements','agents-announcements','📣','post','feed','tier','{agents}','admins_only',true,true,false,false,1),
-  ('agents-program','Grok Bot for Real Estate Agents Chatroom','agents-chatroom','🤖','chat',null,'tier','{agents}','everyone',true,true,true,false,2),
-  ('agents-program','Agents Calendar','agents-calendar','🗓️','events',null,'tier','{agents}','admins_only',true,true,false,false,3),
-  ('agents-program','Agents Replays','agents-replays','🎥','post','list','tier','{agents}','admins_only',true,true,false,false,4),
-  ('agents-program','Agents Guides','agents-guides','📚','post','list','tier','{agents}','everyone',true,true,false,false,5),
-  ('agents-program','Agents Templates','agents-templates','🧩','post','cards','tier','{agents}','admins_only',true,true,false,false,6),
-  ('agents-program','Templates Staging','agents-templates-staging','🛠️','post','list','secret','{}','moderators_and_up',true,true,false,false,7),
-  ('agents-program','Grok Bot Updates','grok-bot-updates','📣','post','feed','tier','{agents}','admins_only',true,true,false,false,8),
-  ('agents-program','Share Templates & Tips','agents-share','💬','chat',null,'tier','{agents}','everyone',true,true,false,false,9),
+  ('grok-bot-for-real-estate','Grok Bot for Real Estate Training','grok-bot-training','📘','course',null,'tier','{agents}','admins_only',true,true,false,false,0),
+  ('grok-bot-for-real-estate','Agents Announcements','agents-announcements','📣','post','feed','tier','{agents}','admins_only',true,true,false,false,1),
+  ('grok-bot-for-real-estate','Grok Bot for Real Estate Agents Chatroom','agents-chatroom','🤖','chat',null,'tier','{agents}','everyone',true,true,true,false,2),
+  ('grok-bot-for-real-estate','Agents Calendar','agents-calendar','🗓️','events',null,'tier','{agents}','admins_only',true,true,false,false,3),
+  ('grok-bot-for-real-estate','Agents Replays','agents-replays','🎥','post','list','tier','{agents}','admins_only',true,true,false,false,4),
+  ('grok-bot-for-real-estate','Agents Guides','agents-guides','📚','post','list','tier','{agents}','everyone',true,true,false,false,5),
+  ('grok-bot-for-real-estate','Agents Templates','agents-templates','🧩','post','cards','tier','{agents}','admins_only',true,true,false,false,6),
+  ('grok-bot-for-real-estate','Templates Staging','agents-templates-staging','🛠️','post','list','secret','{}','moderators_and_up',true,true,false,false,7),
+  ('grok-bot-for-real-estate','Grok Bot Updates','grok-bot-updates','📣','post','feed','tier','{agents}','admins_only',true,true,false,false,8),
+  ('grok-bot-for-real-estate','Share Templates & Tips','agents-share','💬','chat',null,'tier','{agents}','everyone',true,true,false,false,9),
   ('support','Report Issues & Bugs','report-issues','🐛','post','list','tier','{member}','everyone',true,true,false,false,1),
   ('support','Need Help?','need-help','🛟','post','single','members','{}','admins_only',false,true,false,false,2)
 ) as s(grp, name, slug, emoji, type, layout, vis, tiers, posting, comments, likes, gated, hidden, pos)
@@ -2798,7 +2823,7 @@ select pg_temp.expect('lapsed posts', (select count(*) from posts), 0);
 
 -- ---------- free --------------------------------------------------------------
 select pg_temp.as_user('00000000-0000-0000-0000-0000000000f1');
-select pg_temp.expect('free sees listed spaces (not hidden/secret)', (select count(*) from spaces), 29);
+select pg_temp.expect('free sees listed spaces (not hidden/secret)', (select count(*) from spaces), 30);
 select pg_temp.expect('free reads only members-visibility posts', (select count(*) from posts), 1);
 select pg_temp.expect('free sees starter kit preview lesson only', (select count(*) from lessons), 1);
 select pg_temp.expect('free cannot post in discussions', pg_temp.denied($$insert into posts (space_id, author_id, title)

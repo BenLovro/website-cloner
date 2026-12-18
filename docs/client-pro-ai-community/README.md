@@ -1,5 +1,7 @@
 # Client Pro AI Community: build package
 
+Client Pro AI is the community. Grok Bot for Real Estate is a paid training program inside it.
+
 | File | What it is |
 |---|---|
 | `ARCHITECTURE.md` | **The file to give Claude Code.** Complete spec: product, spaces, UI design system, screens, content, data model, access rules, stack, admin, phases, CLAUDE.md brief, open decisions, plus the SQL below as appendices. |

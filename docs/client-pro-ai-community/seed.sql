@@ -8,7 +8,7 @@ insert into site_settings (id) values (1) on conflict do nothing;
 insert into tiers (key, name, rank, implies, badge_label) values
   ('free',   'Free',          0, '{}',               null),
   ('member', 'Member',        1, '{}',               'Member'),
-  ('agents', 'Agents Program',2, '{member}',         'Agents'),
+  ('agents', 'Grok Bot for Real Estate', 2, '{member}', 'Grok Bot'),
   ('vip',    'VIP',           3, '{member,agents}',  'VIP')
 on conflict (key) do update set name = excluded.name, rank = excluded.rank, implies = excluded.implies, badge_label = excluded.badge_label;
 
@@ -32,7 +32,7 @@ on conflict (action_key) do update set points = excluded.points, daily_cap = exc
 insert into space_groups (name, slug, position, visibility) values
   ('WELCOME','welcome',1,'members'), ('CLASSROOM','classroom',2,'members'),
   ('COMMUNITY','community',3,'members'), ('EVENTS','events',4,'members'),
-  ('RESOURCES','resources',5,'members'), ('AGENTS PROGRAM','agents-program',6,'members'),
+  ('RESOURCES','resources',5,'members'), ('GROK BOT FOR REAL ESTATE','grok-bot-for-real-estate',6,'members'),
   ('SUPPORT','support',7,'members')
 on conflict (slug) do nothing;
 
@@ -62,15 +62,16 @@ from (values
   ('resources','Prompts','prompts','💡','post','list','tier','{member}','everyone',true,true,false,false,3),
   ('resources','Tool Directory','tool-directory','🧰','post','cards','tier','{member}','admins_only',true,true,false,false,4),
   ('resources','Quick Start Guide','quick-start-guide','🚀','course',null,'members','{}','admins_only',true,true,false,false,5),
-  ('agents-program','Agents Announcements','agents-announcements','📣','post','feed','tier','{agents}','admins_only',true,true,false,false,1),
-  ('agents-program','Grok Bot for Real Estate Agents Chatroom','agents-chatroom','🤖','chat',null,'tier','{agents}','everyone',true,true,true,false,2),
-  ('agents-program','Agents Calendar','agents-calendar','🗓️','events',null,'tier','{agents}','admins_only',true,true,false,false,3),
-  ('agents-program','Agents Replays','agents-replays','🎥','post','list','tier','{agents}','admins_only',true,true,false,false,4),
-  ('agents-program','Agents Guides','agents-guides','📚','post','list','tier','{agents}','everyone',true,true,false,false,5),
-  ('agents-program','Agents Templates','agents-templates','🧩','post','cards','tier','{agents}','admins_only',true,true,false,false,6),
-  ('agents-program','Templates Staging','agents-templates-staging','🛠️','post','list','secret','{}','moderators_and_up',true,true,false,false,7),
-  ('agents-program','Grok Bot Updates','grok-bot-updates','📣','post','feed','tier','{agents}','admins_only',true,true,false,false,8),
-  ('agents-program','Share Templates & Tips','agents-share','💬','chat',null,'tier','{agents}','everyone',true,true,false,false,9),
+  ('grok-bot-for-real-estate','Grok Bot for Real Estate Training','grok-bot-training','📘','course',null,'tier','{agents}','admins_only',true,true,false,false,0),
+  ('grok-bot-for-real-estate','Agents Announcements','agents-announcements','📣','post','feed','tier','{agents}','admins_only',true,true,false,false,1),
+  ('grok-bot-for-real-estate','Grok Bot for Real Estate Agents Chatroom','agents-chatroom','🤖','chat',null,'tier','{agents}','everyone',true,true,true,false,2),
+  ('grok-bot-for-real-estate','Agents Calendar','agents-calendar','🗓️','events',null,'tier','{agents}','admins_only',true,true,false,false,3),
+  ('grok-bot-for-real-estate','Agents Replays','agents-replays','🎥','post','list','tier','{agents}','admins_only',true,true,false,false,4),
+  ('grok-bot-for-real-estate','Agents Guides','agents-guides','📚','post','list','tier','{agents}','everyone',true,true,false,false,5),
+  ('grok-bot-for-real-estate','Agents Templates','agents-templates','🧩','post','cards','tier','{agents}','admins_only',true,true,false,false,6),
+  ('grok-bot-for-real-estate','Templates Staging','agents-templates-staging','🛠️','post','list','secret','{}','moderators_and_up',true,true,false,false,7),
+  ('grok-bot-for-real-estate','Grok Bot Updates','grok-bot-updates','📣','post','feed','tier','{agents}','admins_only',true,true,false,false,8),
+  ('grok-bot-for-real-estate','Share Templates & Tips','agents-share','💬','chat',null,'tier','{agents}','everyone',true,true,false,false,9),
   ('support','Report Issues & Bugs','report-issues','🐛','post','list','tier','{member}','everyone',true,true,false,false,1),
   ('support','Need Help?','need-help','🛟','post','single','members','{}','admins_only',false,true,false,false,2)
 ) as s(grp, name, slug, emoji, type, layout, vis, tiers, posting, comments, likes, gated, hidden, pos)
