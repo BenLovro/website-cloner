@@ -7,7 +7,7 @@ and paid (tier-gated) video courses, events, DMs, notifications, leaderboard,
 admin, and an AI assistant.
 **Inputs in this folder:** `ARCHITECTURE.md` (the design), `schema.sql` (the
 database, already load-tested), `rls-test.sql` (the access test that must keep
-passing), `reference-feed.webp` (layout reference).
+passing), `mockup/*.png` (the UI mockup the owner approved: build to these) and `reference-feed.webp` (original layout reference).
 
 ---
 
