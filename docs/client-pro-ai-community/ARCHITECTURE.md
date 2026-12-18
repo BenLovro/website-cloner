@@ -106,7 +106,7 @@ Two separate axes: **role** (what you can do) and **tier** (what you paid for, s
 |---|---|---|
 | `free` (optional) | Free lead magnet / free training sign-up in GHL | Start Here, Introduce Yourself, Quick Start Guide, Need Help?, AI Starter Kit preview lessons, and every other space **listed with a lock** and an upgrade card. |
 | `member` | Core paid membership in GHL | All standard spaces, all classroom content, call schedule, replays, libraries. |
-| `agents` (displayed as **Grok Bot for Real Estate**) | Grok Bot for Real Estate training purchase or tag in GHL | Everything in `member` plus the GROK BOT FOR REAL ESTATE group: the training course and all program spaces. (`tiers.implies = {member}`) |
+| `agents` (displayed as **Grok Bot for Real Estate**) | Separate Grok Bot for Real Estate training purchase or tag in GHL (sold separately; not part of core membership) | Everything in `member` plus the GROK BOT FOR REAL ESTATE group: the training course and all program spaces. (`tiers.implies = {member}`) |
 | `vip` (future) | Upsell tier | Everything plus VIP-only spaces. The flag exists now; hide it in the UI until used. (`implies = {member, agents}`) |
 
 - Tiers are stored per user as entitlements (`user_entitlements`), so one person can hold
@@ -1302,7 +1302,7 @@ training for real estate). Production: training.clientpro.ai. Payments and funne
 | 8 | LLM provider for Scout | Claude API, current model |
 | 9 | Next.js direct in Claude Code (this spec) or Lovable scaffold first | Next.js direct |
 | 10 | Affiliate program later (decides the v3 Affiliate group) | Not built |
-| 11 | Grok Bot for Real Estate training outline (§6.8) and whether core `member` access includes it or it is only sold separately | Sold separately (own tier); placeholder outline |
+| 11 | Grok Bot for Real Estate training outline (§6.8) | Placeholder outline. **Decided:** the training is sold separately (own GHL product/tag → `agents` tier); core `member` access does not include it. |
 
 ---
 
